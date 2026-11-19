@@ -4,6 +4,8 @@ package com.example.LoanApplicationGroww.service;
 import com.example.LoanApplicationGroww.dto.CreateUserReqDto;
 import com.example.LoanApplicationGroww.dto.UserRespDto;
 import com.example.LoanApplicationGroww.entity.User;
+import com.example.LoanApplicationGroww.exception.DuplicateEmailException;
+import com.example.LoanApplicationGroww.exception.UserNotFoundException;
 import com.example.LoanApplicationGroww.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,16 +18,20 @@ public class UserService {
 
     public UserRespDto createUser(CreateUserReqDto user){
         User user_mapped = mapToEntity(user);
-       if(userRepository.existsByEmail(user_mapped.getEmail())){
-           throw new RuntimeException("User by the given mail is already existing");
-       }
-       User userResp= userRepository.save(user_mapped);
+//       if(userRepository.existsByEmail(user_mapped.getEmail())){
+//           throw new RuntimeException("User by the given mail is already existing");
+//       }
+        userRepository.findByEmail(user_mapped.getEmail())
+                .ifPresent(u -> { throw new DuplicateEmailException("Email already exists: " + u.getEmail()); });
+
+
+        User userResp= userRepository.save(user_mapped);
        return mapToDto(userResp);
     }
 
     public UserRespDto getUser(Long id){
         User userResp= userRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("User not found" + id ));
+                .orElseThrow(()-> new UserNotFoundException("User not found: " + id));
         return mapToDto(userResp);
 
     }
