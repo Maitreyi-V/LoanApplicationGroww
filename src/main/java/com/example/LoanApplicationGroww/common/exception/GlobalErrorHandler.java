@@ -1,6 +1,7 @@
 package com.example.LoanApplicationGroww.common.exception;
 
 import com.example.LoanApplicationGroww.common.dto.ErrorResponseDto;
+import com.example.LoanApplicationGroww.loanapplication.exception.LoanNotFoundException;
 import com.example.LoanApplicationGroww.user.exception.DuplicateEmailException;
 import com.example.LoanApplicationGroww.user.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -56,6 +57,11 @@ public class GlobalErrorHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponseDto);
     }
 
+    @ExceptionHandler(LoanNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleLoanNotFoundException(LoanNotFoundException ex){
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto(LocalDateTime.now(),404,"Not Found", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
 
 
 }
