@@ -1,10 +1,9 @@
-package com.example.LoanApplicationGroww.controller;
+package com.example.LoanApplicationGroww.user.controller;
 
 
-import com.example.LoanApplicationGroww.dto.CreateUserReqDto;
-import com.example.LoanApplicationGroww.dto.UserRespDto;
-import com.example.LoanApplicationGroww.entity.User;
-import com.example.LoanApplicationGroww.service.UserService;
+import com.example.LoanApplicationGroww.user.dto.CreateUserReqDto;
+import com.example.LoanApplicationGroww.user.dto.UserRespDto;
+import com.example.LoanApplicationGroww.user.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

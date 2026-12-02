@@ -1,4 +1,4 @@
-package com.example.LoanApplicationGroww.dto;
+package com.example.LoanApplicationGroww.user.dto;
 
 import java.time.LocalDateTime;
 

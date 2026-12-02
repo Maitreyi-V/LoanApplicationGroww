@@ -1,12 +1,12 @@
-package com.example.LoanApplicationGroww.service;
+package com.example.LoanApplicationGroww.user.service;
 
 
-import com.example.LoanApplicationGroww.dto.CreateUserReqDto;
-import com.example.LoanApplicationGroww.dto.UserRespDto;
-import com.example.LoanApplicationGroww.entity.User;
-import com.example.LoanApplicationGroww.exception.DuplicateEmailException;
-import com.example.LoanApplicationGroww.exception.UserNotFoundException;
-import com.example.LoanApplicationGroww.repository.UserRepository;
+import com.example.LoanApplicationGroww.user.dto.CreateUserReqDto;
+import com.example.LoanApplicationGroww.user.dto.UserRespDto;
+import com.example.LoanApplicationGroww.user.entity.User;
+import com.example.LoanApplicationGroww.user.exception.DuplicateEmailException;
+import com.example.LoanApplicationGroww.user.exception.UserNotFoundException;
+import com.example.LoanApplicationGroww.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 @Service

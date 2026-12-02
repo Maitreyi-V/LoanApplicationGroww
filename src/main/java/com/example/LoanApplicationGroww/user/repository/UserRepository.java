@@ -1,6 +1,6 @@
-package com.example.LoanApplicationGroww.repository;
+package com.example.LoanApplicationGroww.user.repository;
 
-import com.example.LoanApplicationGroww.entity.User;
+import com.example.LoanApplicationGroww.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

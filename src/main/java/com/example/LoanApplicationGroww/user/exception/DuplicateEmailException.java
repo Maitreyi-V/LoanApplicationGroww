@@ -1,4 +1,4 @@
-package com.example.LoanApplicationGroww.exception;
+package com.example.LoanApplicationGroww.user.exception;
 
 public class DuplicateEmailException extends RuntimeException {
 

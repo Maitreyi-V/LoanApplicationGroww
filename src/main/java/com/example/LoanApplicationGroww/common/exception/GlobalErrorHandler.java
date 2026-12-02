@@ -1,13 +1,14 @@
-package com.example.LoanApplicationGroww.exception;
+package com.example.LoanApplicationGroww.common.exception;
 
-import com.example.LoanApplicationGroww.dto.ErrorResponseDto;
+import com.example.LoanApplicationGroww.common.dto.ErrorResponseDto;
+import com.example.LoanApplicationGroww.user.exception.DuplicateEmailException;
+import com.example.LoanApplicationGroww.user.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.lang.reflect.Executable;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 

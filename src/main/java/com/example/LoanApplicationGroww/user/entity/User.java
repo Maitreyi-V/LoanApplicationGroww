@@ -1,4 +1,4 @@
-package com.example.LoanApplicationGroww.entity;
+package com.example.LoanApplicationGroww.user.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
