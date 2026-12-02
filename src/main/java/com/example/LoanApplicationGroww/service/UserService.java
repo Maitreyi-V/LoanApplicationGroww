@@ -32,7 +32,7 @@ public class UserService {
 
     // READ
     public UserRespDto getUser(Long id){
-        User userResp= userRepository.findById(id)
+        User userResp= userRepository.findByIdAndDeletedFalse(id)
                 .orElseThrow(()-> new UserNotFoundException("User not found: " + id));
         return mapToDto(userResp);
 
@@ -40,7 +40,7 @@ public class UserService {
 
     //UPDATE
     public UserRespDto updateUser(CreateUserReqDto reqDto , Long id){
-        User user = userRepository.findById(id)
+        User user = userRepository.findByIdAndDeletedFalse(id)
                 .orElseThrow(()->new UserNotFoundException("User not found "+ id));
         // handling duplidate email
         userRepository.findByEmail(reqDto.getEmail())
@@ -52,12 +52,13 @@ public class UserService {
         return mapToDto(userRepository.save(user));
     }
 
-    //DELETE
+    //DELETE(soft delete)
     public void deleteUser(Long id){
-        if(!userRepository.existsById(id)){
-            throw new UserNotFoundException("User you're trying to delete is not found "+ id);
-        }
-        userRepository.deleteById(id);
+        User user= userRepository.findByIdAndDeletedFalse(id)
+                .orElseThrow(()-> new UserNotFoundException("User is not found: "+id));
+        user.setDeleted(true);
+        user.setEmail("deleted_"+user.getId()+"_"+user.getEmail());   // bcs the email field is always unique...
+        userRepository.save(user);
     }
 
 
