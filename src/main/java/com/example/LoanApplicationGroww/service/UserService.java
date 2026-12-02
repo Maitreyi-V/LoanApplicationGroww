@@ -16,6 +16,7 @@ public class UserService {
         this.userRepository=userRepository;
     }
 
+    // CREATE
     public UserRespDto createUser(CreateUserReqDto user){
         User user_mapped = mapToEntity(user);
 //       if(userRepository.existsByEmail(user_mapped.getEmail())){
@@ -29,12 +30,37 @@ public class UserService {
        return mapToDto(userResp);
     }
 
+    // READ
     public UserRespDto getUser(Long id){
         User userResp= userRepository.findById(id)
                 .orElseThrow(()-> new UserNotFoundException("User not found: " + id));
         return mapToDto(userResp);
 
     }
+
+    //UPDATE
+    public UserRespDto updateUser(CreateUserReqDto reqDto , Long id){
+        User user = userRepository.findById(id)
+                .orElseThrow(()->new UserNotFoundException("User not found "+ id));
+        // handling duplidate email
+        userRepository.findByEmail(reqDto.getEmail())
+                .filter(u-> !u.getId().equals(id)) // Keeping only if its id is not the id im updating
+                .ifPresent(u-> { throw new DuplicateEmailException("This email already exists" + u.getEmail());});
+
+        user.setName(reqDto.getName());
+        user.setEmail(reqDto.getEmail());
+        return mapToDto(userRepository.save(user));
+    }
+
+    //DELETE
+    public void deleteUser(Long id){
+        if(!userRepository.existsById(id)){
+            throw new UserNotFoundException("User you're trying to delete is not found "+ id);
+        }
+        userRepository.deleteById(id);
+    }
+
+
 
 
     // methods -private
