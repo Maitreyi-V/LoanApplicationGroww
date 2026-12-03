@@ -1,10 +1,11 @@
-package com.example.LoanApplicationGroww.loanapplication.service;
+package com.example.LoanApplicationGroww.loanApplication.service;
 
-import com.example.LoanApplicationGroww.loanapplication.dto.CreateLoanDto;
-import com.example.LoanApplicationGroww.loanapplication.dto.LoanResponseDto;
-import com.example.LoanApplicationGroww.loanapplication.entity.Loan;
-import com.example.LoanApplicationGroww.loanapplication.exception.LoanNotFoundException;
-import com.example.LoanApplicationGroww.loanapplication.repository.LoanRepository;
+import com.example.LoanApplicationGroww.loanApplication.dto.CreateLoanDto;
+import com.example.LoanApplicationGroww.loanApplication.dto.LoanResponseDto;
+import com.example.LoanApplicationGroww.loanApplication.entity.Loan;
+import com.example.LoanApplicationGroww.loanApplication.entity.LoanStatus;
+import com.example.LoanApplicationGroww.loanApplication.exception.LoanNotFoundException;
+import com.example.LoanApplicationGroww.loanApplication.repository.LoanRepository;
 import com.example.LoanApplicationGroww.user.service.UserService;
 import org.springframework.stereotype.Service;
 
@@ -13,18 +14,25 @@ public class LoanService {
 
     private final LoanRepository loanRepository;
     private final UserService userService;
+    private final LoanApprovalService loanApprovalService;
 
-    public LoanService(LoanRepository loanRepository, UserService userService){
+    public LoanService(LoanRepository loanRepository, UserService userService , LoanApprovalService loanApprovalService){
         this.loanRepository=loanRepository;
         this.userService=userService;
+        this.loanApprovalService=loanApprovalService;
     }
 
+    // CREATE
     public LoanResponseDto createLoan(CreateLoanDto loanReq){
             userService.getUser(loanReq.getUserId()); // throws error if its missing ...so cannot continue
             Loan loan= mapToEntity(loanReq);
+            LoanStatus status= loanApprovalService.decide(loan.getAmount(),loan.getTenureMonths(),loan.getMonthlyIncome());
+            loan.setStatus(status);
             return mapToDto(loanRepository.save(loan));
     }
 
+
+    //READ
     public LoanResponseDto getLoan(Long id){
         Loan loan=loanRepository.findById(id)
                 .orElseThrow(()->new LoanNotFoundException("Loan Not found with id: "+id));
@@ -42,6 +50,7 @@ public class LoanService {
         loan.setAmount(createLoanDto.getAmount());
         loan.setTenureMonths(createLoanDto.getTenureMonths());
         loan.setUserId(createLoanDto.getUserId());
+        loan.setMonthlyIncome(createLoanDto.getMonthlyIncome());
         return loan;
     }
 
@@ -53,6 +62,7 @@ public class LoanService {
         loanResponseDto.setId(loan.getId());
         loanResponseDto.setStatus(loan.getStatus());
         loanResponseDto.setTenureMonths(loan.getTenureMonths());
+        loanResponseDto.setMonthlyIncome(loan.getMonthlyIncome());
         return loanResponseDto;
     }
 

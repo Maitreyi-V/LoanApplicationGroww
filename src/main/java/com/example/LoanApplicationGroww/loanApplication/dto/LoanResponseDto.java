@@ -1,12 +1,11 @@
-package com.example.LoanApplicationGroww.loanapplication.dto;
+package com.example.LoanApplicationGroww.loanApplication.dto;
 
-import com.example.LoanApplicationGroww.loanapplication.entity.LoanStatus;
+import com.example.LoanApplicationGroww.loanApplication.entity.LoanStatus;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.stream.LongStream;
 
 @Data
 @NoArgsConstructor
@@ -18,4 +17,5 @@ public class LoanResponseDto {
     private Integer tenureMonths;
     private LoanStatus status;
     private LocalDateTime createdAt;
+    private BigDecimal monthlyIncome;
 }

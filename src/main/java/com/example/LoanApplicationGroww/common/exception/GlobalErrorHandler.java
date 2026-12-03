@@ -1,7 +1,7 @@
 package com.example.LoanApplicationGroww.common.exception;
 
 import com.example.LoanApplicationGroww.common.dto.ErrorResponseDto;
-import com.example.LoanApplicationGroww.loanapplication.exception.LoanNotFoundException;
+import com.example.LoanApplicationGroww.loanApplication.exception.LoanNotFoundException;
 import com.example.LoanApplicationGroww.user.exception.DuplicateEmailException;
 import com.example.LoanApplicationGroww.user.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;

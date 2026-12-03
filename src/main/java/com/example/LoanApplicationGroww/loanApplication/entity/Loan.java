@@ -1,4 +1,4 @@
-package com.example.LoanApplicationGroww.loanapplication.entity;
+package com.example.LoanApplicationGroww.loanApplication.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -35,6 +35,9 @@ public class Loan {
     private LoanStatus status;
 
     private LocalDateTime createdAt;
+
+    @Column(nullable = false , precision = 15,scale = 2)
+    private BigDecimal monthlyIncome;
 
 
 

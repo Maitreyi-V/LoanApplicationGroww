@@ -1,4 +1,4 @@
-package com.example.LoanApplicationGroww.loanapplication.entity;
+package com.example.LoanApplicationGroww.loanApplication.entity;
 
 public enum LoanStatus {
     PENDING,
