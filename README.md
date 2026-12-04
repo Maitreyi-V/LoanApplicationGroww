@@ -44,8 +44,11 @@ A loan is **APPROVED** only if all three pass, otherwise **REJECTED**:
    CREATE USER 'user_svc'@'localhost' IDENTIFIED BY '<password>';
    GRANT ALL PRIVILEGES ON user_db.* TO 'user_svc'@'localhost';
    ```
-2. Start **user-service** (port 8081).
-3. Start **loan-application-service** (port 8080).
+2. Set the `DB_PASSWORD` environment variable for each service to its MySQL user's password
+   (`loan_user` for loan-application-service, `user_svc` for user-service).
+   In IntelliJ: **Run Configuration → Environment variables**.
+3. Start **user-service** (port 8081).
+4. Start **loan-application-service** (port 8080).
 
 ## API
 
