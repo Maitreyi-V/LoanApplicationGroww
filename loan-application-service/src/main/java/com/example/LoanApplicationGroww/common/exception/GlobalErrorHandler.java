@@ -3,6 +3,7 @@ package com.example.LoanApplicationGroww.common.exception;
 import com.example.LoanApplicationGroww.common.dto.ErrorResponseDto;
 import com.example.LoanApplicationGroww.loanApplication.exception.LoanNotFoundException;
 import com.example.LoanApplicationGroww.loanApplication.exception.UserNotFoundException;
+import com.example.LoanApplicationGroww.loanApplication.exception.UserServiceUnavailableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -51,6 +52,13 @@ public class GlobalErrorHandler {
     public ResponseEntity<ErrorResponseDto> handleLoanNotFoundException(LoanNotFoundException ex){
         ErrorResponseDto errorResponseDto= new ErrorResponseDto(LocalDateTime.now(),404,"Not Found", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(UserServiceUnavailableException.class)
+    public ResponseEntity<ErrorResponseDto> handleUserServiceUnavailableException(UserServiceUnavailableException ex){
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto(LocalDateTime.now(),503,"Service Unavailable",ex.getMessage());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(errorResponseDto);
+
     }
 
 

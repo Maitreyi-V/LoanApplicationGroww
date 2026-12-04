@@ -3,6 +3,7 @@ package com.example.LoanApplicationGroww.loanApplication;
 import com.example.LoanApplicationGroww.loanApplication.client.UserClient;
 import com.example.LoanApplicationGroww.loanApplication.client.UserResponse;
 import com.example.LoanApplicationGroww.loanApplication.exception.UserNotFoundException;
+import com.example.LoanApplicationGroww.loanApplication.exception.UserServiceUnavailableException;
 import jakarta.transaction.Transactional;
 import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
@@ -91,6 +92,17 @@ public class LoanControllerIntegrationTest {
     void getLoan_notFound_returns404() throws Exception {
         mockMvc.perform(get("/api/loans/999999"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void createLoan_userServiceDown_returns503() throws Exception {
+        when(userClient.getUser(1L))
+                .thenThrow(new UserServiceUnavailableException("User service is unavailable, please try again later"));
+
+        mockMvc.perform(post("/api/loans")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(loanBody(1L, 240000, 12, 40000)))
+                .andExpect(status().isServiceUnavailable());
     }
 
 
