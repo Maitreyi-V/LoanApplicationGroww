@@ -1,30 +1,31 @@
 package com.example.LoanApplicationGroww.loanApplication.service;
 
+
+import com.example.LoanApplicationGroww.loanApplication.client.UserClient;
 import com.example.LoanApplicationGroww.loanApplication.dto.CreateLoanDto;
 import com.example.LoanApplicationGroww.loanApplication.dto.LoanResponseDto;
 import com.example.LoanApplicationGroww.loanApplication.entity.Loan;
 import com.example.LoanApplicationGroww.loanApplication.entity.LoanStatus;
 import com.example.LoanApplicationGroww.loanApplication.exception.LoanNotFoundException;
 import com.example.LoanApplicationGroww.loanApplication.repository.LoanRepository;
-import com.example.LoanApplicationGroww.user.service.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
 public class LoanService {
 
     private final LoanRepository loanRepository;
-    private final UserService userService;
+    private final UserClient userClient;
     private final LoanApprovalService loanApprovalService;
 
-    public LoanService(LoanRepository loanRepository, UserService userService , LoanApprovalService loanApprovalService){
+    public LoanService(LoanRepository loanRepository, UserClient userClient, LoanApprovalService loanApprovalService){
         this.loanRepository=loanRepository;
-        this.userService=userService;
+        this.userClient= userClient;
         this.loanApprovalService=loanApprovalService;
     }
 
     // CREATE
     public LoanResponseDto createLoan(CreateLoanDto loanReq){
-            userService.getUser(loanReq.getUserId()); // throws error if its missing ...so cannot continue
+            userClient.getUser(loanReq.getUserId()); // throws error if its missing ...so cannot continue
             Loan loan= mapToEntity(loanReq);
             LoanStatus status= loanApprovalService.decide(loan.getAmount(),loan.getTenureMonths(),loan.getMonthlyIncome());
             loan.setStatus(status);

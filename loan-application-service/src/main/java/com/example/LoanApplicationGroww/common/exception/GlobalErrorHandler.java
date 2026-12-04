@@ -2,8 +2,7 @@ package com.example.LoanApplicationGroww.common.exception;
 
 import com.example.LoanApplicationGroww.common.dto.ErrorResponseDto;
 import com.example.LoanApplicationGroww.loanApplication.exception.LoanNotFoundException;
-import com.example.LoanApplicationGroww.user.exception.DuplicateEmailException;
-import com.example.LoanApplicationGroww.user.exception.UserNotFoundException;
+import com.example.LoanApplicationGroww.loanApplication.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,7 +11,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
-
 
 @RestControllerAdvice
 public class GlobalErrorHandler {
@@ -23,14 +21,6 @@ public class GlobalErrorHandler {
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
     }
 
-    @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<ErrorResponseDto> handleDuplicate(DuplicateEmailException ex){
-
-        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
-                LocalDateTime.now(), 409, "Conflict", ex.getMessage()
-        );
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponseDto);
-    }
 
     // for @Valid - when it fails
     @ExceptionHandler(MethodArgumentNotValidException.class)
