@@ -1,0 +1,59 @@
+package com.example.userservice.exception;
+
+import com.example.userservice.dto.ErrorResponseDto;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+import java.util.stream.Collectors;
+
+@RestControllerAdvice
+public class GlobalErrorHandler {
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> handleNotFound(UserNotFoundException ex){
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto( LocalDateTime.now(), 404, "Not Found", ex.getMessage());
+        return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponseDto);
+    }
+
+    @ExceptionHandler(DuplicateEmailException.class)
+    public ResponseEntity<ErrorResponseDto> handleDuplicate(DuplicateEmailException ex){
+
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto(
+                LocalDateTime.now(), 409, "Conflict", ex.getMessage()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponseDto);
+    }
+
+    // for @Valid - when it fails
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponseDto> handleValidityErrors(MethodArgumentNotValidException ex){
+
+        // excetion holding a list of what failed (filed name- message)
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(e -> e.getField() + ": " + e.getDefaultMessage())
+                .collect(Collectors.joining(", "));
+
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto(
+                LocalDateTime.now(), 400, "Bad Request", message
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponseDto);
+    }
+
+    // for any other errors I didnt plan for - like Db outage or null ptr
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponseDto> handleGenericExceptions(Exception ex){
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto(
+                LocalDateTime.now(), 500, "Internal server error","Something went wrong"
+        );
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponseDto);
+    }
+
+
+
+
+}
